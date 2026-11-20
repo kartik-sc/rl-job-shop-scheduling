@@ -83,18 +83,26 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     protocol = load_protocol(args.protocol)
+    root = args.runs / protocol.short_hash
+    if not root.exists():
+        print(f"protocol {protocol.short_hash}: nothing started yet ({root} does not exist).")
+        print("Start it with: bash scripts/run_protocol.sh  (it stops at once if the git tree has uncommitted changes)")
+        return
     statuses = protocol_status(protocol, args.runs)
-    print(f"protocol {protocol.short_hash}  ({args.runs / protocol.short_hash})")
+    print(f"protocol {protocol.short_hash}  ({root})")
     print(f"{'run':<22}{'state':<9}{'steps':>13}{'%':>7}{'steps/s':>9}{'ETA min':>9}{'reward':>9}")
     for status in statuses:
         eta = f"{status.remaining_seconds / 60:.0f}" if status.remaining_seconds else ""
         fps = f"{status.fps:.0f}" if status.fps else ""
+        reward = "" if status.reward != status.reward else f"{status.reward:.2f}"
         print(
             f"{status.name:<22}{status.state:<9}{status.steps:>13,}{100 * status.share:>6.1f}%"
-            f"{fps:>9}{eta:>9}{status.reward:>9.2f}"
+            f"{fps:>9}{eta:>9}{reward:>9}"
         )
     done = sum(status.state == "done" for status in statuses)
-    print(f"{done}/{len(statuses)} runs done; about {total_remaining_hours(statuses, args.parallel):.1f} h of training left")
+    hours = total_remaining_hours(statuses, args.parallel)
+    eta = "ETA after the first rollout" if hours != hours else f"about {hours:.1f} h of training left"
+    print(f"{done}/{len(statuses)} runs done; {eta}")
     launcher = args.runs / protocol.short_hash / "launcher" / "status.log"
     if launcher.exists():
         print("\nlast launcher events:")
