@@ -9,7 +9,7 @@ Open three terminals:
 ```bash
 # T1 (WSL): API for the dashboard
 cd /mnt/c/Users/kartik/aiml-el/rl-job-shop-scheduling && source ~/venvs/rajs/bin/activate
-uvicorn backend.api.main:app --port 8000
+  uvicorn backend.api.main:app --port 8000
 
 # T2 (WSL): TensorBoard
 cd /mnt/c/Users/kartik/aiml-el/rl-job-shop-scheduling && source ~/venvs/rajs/bin/activate
@@ -27,9 +27,9 @@ Browser tabs: http://localhost:3000 (dashboard) and http://localhost:6006 (Tenso
 ## 1. Dashboard (3 min): http://localhost:3000
 
 - **Factory Floor**: machines run jobs. Risk colours rise; maintenance and breakdowns animate.
-- **Episode dropdown (header)**: pick *SPT*, then *Threshold+SPT*. On the same failures (ta06, medium, seed 2000), SPT has 8 breakdowns and makespan 2320. Threshold+SPT has 0 breakdowns, 14 PMs and makespan 1609.
+- **Episode dropdown (header)**: pick _SPT_, then _Threshold+SPT_. On the same failures (ta06, medium, seed 2000), SPT has 8 breakdowns and makespan 2320. Threshold+SPT has 0 breakdowns, 14 PMs and makespan 1609.
 - **Gantt + risk heatmap**: scrub to a breakdown and show the risk was already high before it.
-- Say it upfront: *Full PPO*, *RL Brain* and *Training Arena* are labelled MOCK. Real PPO logs come after full training.
+- Say it upfront: _Full PPO_, _RL Brain_ and _Training Arena_ are labelled MOCK. Real PPO logs come after full training.
 
 ## 2. Kaul's risk model + baselines (2 min): TensorBoard
 
@@ -50,12 +50,12 @@ The script first writes Kaul's results and the baselines (instant), then starts 
 
 The script trains **full** (sees risk, can maintain) and **blind** PPO side by side for 150k steps (~75-90 s). Its terminal prints the PPO table every rollout. Set TensorBoard auto-reload (gear icon, 30 s) or press refresh.
 
-| Chart | What to point at |
-|---|---|
-| `rollout/ep_rew_mean` | = −makespan / mean operation length. Full rises from ~−18.6 to ~−16; blind stays near −21. |
-| `episode/breakdowns_per_100_ops` | full ~1.8 vs blind ~6. Maintaining on risk avoids breakdowns. |
-| `episode/maintenances_per_100_ops` | full only (blind cannot maintain). |
-| `train/approx_kl`, `train/entropy_loss` | stable updates; the policy is becoming more decisive. |
+| Chart                                   | What to point at                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `rollout/ep_rew_mean`                   | = −makespan / mean operation length. Full rises from ~−18.6 to ~−16; blind stays near −21. |
+| `episode/breakdowns_per_100_ops`        | full ~1.8 vs blind ~6. Maintaining on risk avoids breakdowns.                              |
+| `episode/maintenances_per_100_ops`      | full only (blind cannot maintain).                                                         |
+| `train/approx_kl`, `train/entropy_loss` | stable updates; the policy is becoming more decisive.                                      |
 
 To rerun: the script wipes `runs/demo` itself.
 
