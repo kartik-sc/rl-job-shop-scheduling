@@ -32,6 +32,10 @@ models/
 Thumbs.db
 .vscode/
 .idea/
+.claude
+.playwright-mcp
 
 # Generated plots
 plots/
+
+.remember

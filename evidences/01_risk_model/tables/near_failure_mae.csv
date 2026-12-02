@@ -1,0 +1,6 @@
+config,IFOREST FD001,IFOREST FD003,OCSVM FD001,OCSVM FD003
+Baseline_P1,17.3,29.5,23.5,42.2
+A_ds_iso,5.9,11.4,3.8,12.1
+B_anchored,5.9,11.4,3.8,12.1
+C_piecewise,5.9,11.4,3.8,12.1
+D_quantile_25,4.7,5.6,3.5,6.1

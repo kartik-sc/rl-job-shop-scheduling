@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Paired gap differences (a - b); Wilcoxon signed-rank over instances, Holm-adjusted.}
+\label{tab:paired_gap}
+\small
+\begin{tabular}{lllll}
+\toprule
+comparison & regime & mean gap difference [95% CI] & a lower (share of pairs) & Holm p \\
+\midrule
+Full PPO − Blind PPO & high & -0.728 [-0.765, -0.694] & 1.00 & 0.0016 \\
+Full PPO − Blind PPO & low & -0.161 [-0.193, -0.127] & 0.89 & 0.0016 \\
+Full PPO − Blind PPO & medium & -0.476 [-0.502, -0.447] & 1.00 & 0.0016 \\
+Full PPO − Threshold+SPT & high & 0.391 [0.341, 0.442] & 0.10 & 0.0016 \\
+Full PPO − Threshold+SPT & low & 0.138 [0.105, 0.175] & 0.09 & 0.0016 \\
+Full PPO − Threshold+SPT & medium & 0.226 [0.190, 0.261] & 0.05 & 0.0016 \\
+Threshold+SPT − SPT & high & -1.034 [-1.086, -0.983] & 1.00 & 0.0016 \\
+Threshold+SPT − SPT & low & -0.253 [-0.288, -0.217] & 0.95 & 0.0016 \\
+Threshold+SPT − SPT & medium & -0.641 [-0.684, -0.597] & 1.00 & 0.0016 \\
+\bottomrule
+\end{tabular}
+\end{table}

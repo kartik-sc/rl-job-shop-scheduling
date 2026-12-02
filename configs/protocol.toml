@@ -1,7 +1,7 @@
 # RAJS experimental protocol.
 #
-# Values are placeholders until the Day 4 freeze. Any edit changes the file's
-# hash, and results from different hashes are never combined.
+# Frozen 2026-11-21 for the full run (scripts/run_protocol.sh). Do not edit:
+# any change gives a new hash, and results from different hashes are never combined.
 
 engine = "synthetic"   # "cmapss" once backend/risk provides sample_engine
 max_steps = 100_000    # env truncation guard, far above any real episode
