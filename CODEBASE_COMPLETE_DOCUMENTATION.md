@@ -486,8 +486,6 @@ No external API, cloud service or third-party web integration is used.
 - **Data sensitivity**: all data is public (Taillard, C-MAPSS). The repository holds no personal data.
 - **Pickle loading**: the risk layer loads model bundles with `pickle`. Only load bundles you created, because a bundle from an untrusted source can run code.
 
-The user's global CLAUDE.md describes a different project (a habit tracker with Clerk or JWT authentication, PostgreSQL and Vercel). **None of that applies to this repository.** No part of this codebase implements it.
-
 ---
 
 ## Git Branch-by-Branch Analysis
