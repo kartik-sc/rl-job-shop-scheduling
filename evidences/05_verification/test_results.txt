@@ -1,0 +1,16 @@
+# Test suite, 2026-12-02, Python 3.13.7
+
+Result: 495 passed, 187 skipped, 1 xfailed in 36.01s
+
+Every skip is a risk-layer test that needs files git-ignored by design (raw C-MAPSS data or
+trained model pickles); they were not run here. The xfail is the strict
+placeholder for adding `repair_end` to the event-log schema.
+
+Skips by file and reason:
+    5  tests/test_anomaly_experiments.py  (C-MAPSS raw data not present (data/raw/cmapss))
+   27  tests/test_anomaly_experiments.py  (trained model pickle not present (models/))
+   17  tests/test_anomaly_models.py  (C-MAPSS raw data not present (data/raw/cmapss))
+   38  tests/test_calibration.py  (trained model pickle not present (models/))
+   42  tests/test_calibration_experiments.py  (trained model pickle not present (models/))
+   32  tests/test_cmapss_pipeline.py  (C-MAPSS raw data not present (data/raw/cmapss))
+   26  tests/test_diagnostic.py  (C-MAPSS raw data not present (data/raw/cmapss))

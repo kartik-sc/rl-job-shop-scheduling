@@ -417,14 +417,14 @@ def write_report(path: Path, protocol: Protocol, sections: list[tuple[str, str]]
     lines = [
         f"# Protocol {protocol.short_hash} results",
         "",
-        f"- protocol: `{protocol.path}` sha256 `{protocol.sha256}`",
+        f"- protocol: `{protocol.path.as_posix()}` sha256 `{protocol.sha256}`",
         f"- regimes: {', '.join(protocol.regime_names)}; train seeds {list(protocol.seeds.train)}; "
         f"test: {len(protocol.split.test_instances)} instances x {len(protocol.seeds.test)} seeds",
         f"- budgets: blind {protocol.budget.blind_steps:,} steps, full {protocol.budget.full_steps:,} steps",
         "- unit of analysis: the test instance (seeds and training seeds averaged first); "
         "CIs are 95% bootstrap over instances; p-values are Wilcoxon signed-rank over instances, "
         "Holm-adjusted across every row of the paired table.",
-        "- regenerate: `python -m backend.evaluation.figures --protocol " + str(protocol.path) + "`",
+        "- regenerate: `python -m backend.evaluation.figures --protocol " + protocol.path.as_posix() + "`",
         "",
     ]
     for title, body in sections:
@@ -437,8 +437,10 @@ def write_report(path: Path, protocol: Protocol, sections: list[tuple[str, str]]
 
 
 def save(figure: Figure, path: Path, written: list[Path]) -> None:
+    """A 300 dpi PNG for the report and a vector PDF beside it for the paper."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(path, dpi=150, bbox_inches="tight")
+    figure.savefig(path, dpi=300, bbox_inches="tight")
+    figure.savefig(path.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(figure)
     written.append(path)
 

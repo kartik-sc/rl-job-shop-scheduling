@@ -1,0 +1,48 @@
+\begin{table}[t]
+\centering
+\caption{Baselines on the C-MAPSS health model (10 seeds per cell).}
+\label{tab:baselines}
+\small
+\begin{tabular}{lllllll}
+\toprule
+instance & regime & policy & tau & makespan (mean ± sd) & breakdowns & maintenances \\
+\midrule
+ta06 & low & SPT &  & 1815 ± 219 & 1.5 & 0.0 \\
+ta06 & low & LPT &  & 2012 ± 215 & 1.5 & 0.0 \\
+ta06 & low & FIFO &  & 1705 ± 189 & 1.5 & 0.0 \\
+ta06 & low & Threshold+SPT & 0.85 & 1654 ± 137 & 0.4 & 3.6 \\
+ta06 & medium & SPT &  & 2303 ± 177 & 8.6 & 0.0 \\
+ta06 & medium & LPT &  & 2653 ± 308 & 8.6 & 0.0 \\
+ta06 & medium & FIFO &  & 2332 ± 320 & 8.6 & 0.0 \\
+ta06 & medium & Threshold+SPT & 0.65 & 1729 ± 149 & 1.0 & 18.4 \\
+ta06 & high & SPT &  & 3389 ± 578 & 24.3 & 0.0 \\
+ta06 & high & LPT &  & 3740 ± 340 & 24.5 & 0.0 \\
+ta06 & high & FIFO &  & 3343 ± 344 & 24.4 & 0.0 \\
+ta06 & high & Threshold+SPT & 0.55 & 2530 ± 192 & 1.4 & 196.0 \\
+ta11 & low & SPT &  & 2380 ± 326 & 4.4 & 0.0 \\
+ta11 & low & LPT &  & 2601 ± 237 & 4.4 & 0.0 \\
+ta11 & low & FIFO &  & 2078 ± 197 & 4.4 & 0.0 \\
+ta11 & low & Threshold+SPT & 0.85 & 1963 ± 118 & 0.2 & 8.0 \\
+ta11 & medium & SPT &  & 3013 ± 278 & 15.1 & 0.0 \\
+ta11 & medium & LPT &  & 3351 ± 325 & 15.0 & 0.0 \\
+ta11 & medium & FIFO &  & 2883 ± 306 & 15.1 & 0.0 \\
+ta11 & medium & Threshold+SPT & 0.65 & 2294 ± 217 & 2.8 & 24.7 \\
+ta11 & high & SPT &  & 4177 ± 454 & 35.1 & 0.0 \\
+ta11 & high & LPT &  & 4602 ± 727 & 34.2 & 0.0 \\
+ta11 & high & FIFO &  & 4008 ± 327 & 34.5 & 0.0 \\
+ta11 & high & Threshold+SPT & 0.55 & 3083 ± 204 & 2.1 & 263.3 \\
+ta21 & low & SPT &  & 2813 ± 210 & 5.9 & 0.0 \\
+ta21 & low & LPT &  & 3004 ± 292 & 5.7 & 0.0 \\
+ta21 & low & FIFO &  & 2641 ± 144 & 5.6 & 0.0 \\
+ta21 & low & Threshold+SPT & 0.85 & 2277 ± 134 & 0.5 & 9.1 \\
+ta21 & medium & SPT &  & 3560 ± 384 & 19.4 & 0.0 \\
+ta21 & medium & LPT &  & 3862 ± 455 & 19.5 & 0.0 \\
+ta21 & medium & FIFO &  & 3415 ± 322 & 19.4 & 0.0 \\
+ta21 & medium & Threshold+SPT & 0.65 & 2537 ± 158 & 2.9 & 33.2 \\
+ta21 & high & SPT &  & 4924 ± 712 & 46.6 & 0.0 \\
+ta21 & high & LPT &  & 5591 ± 827 & 46.5 & 0.0 \\
+ta21 & high & FIFO &  & 4743 ± 566 & 45.8 & 0.0 \\
+ta21 & high & Threshold+SPT & 0.55 & 3708 ± 202 & 3.6 & 354.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
